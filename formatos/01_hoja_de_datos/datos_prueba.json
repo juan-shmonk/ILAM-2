@@ -1,0 +1,22 @@
+{
+  "alumno": {
+    "nombre_completo": "Alumna Ficticia Pérez López",
+    "numero_control": "00000000",
+    "telefono": "9980000000",
+    "correo_institucional": "L00000000@ejemplo.edu.mx",
+    "correo_personal": "alumna.ficticia@ejemplo.com",
+    "numero_seguro_social": "00000000000",
+    "carrera": "Carrera de Prueba"
+  },
+  "dependencia": {
+    "nombre": "Dependencia de Prueba & Asociados",
+    "representante_legal": "Representante Ficticio Martínez"
+  },
+  "programa": { "nombre": "Programa de Prueba" },
+  "responsable": {
+    "nombre": "Ing. Responsable Ficticio Díaz",
+    "telefono": "9980000001",
+    "correo": "responsable@ejemplo.com"
+  },
+  "servicio": { "inclusion_si": " X ", "inclusion_no": "  " }
+}

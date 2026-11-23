@@ -1,0 +1,19 @@
+{
+  "descripcion": "Fuente única de los datos usados por los formatos. Cada campos.json apunta aquí por id.",
+  "datos": {
+    "alumno.nombre_completo": { "tipo": "texto", "origen": "alumnos.nombre_completo", "max_caracteres": 80, "sensible": false },
+    "alumno.numero_control": { "tipo": "texto", "origen": "alumnos.numero_control", "max_caracteres": 20, "sensible": false },
+    "alumno.telefono": { "tipo": "telefono_10_digitos", "origen": "alumnos.telefono", "max_caracteres": 10, "sensible": true },
+    "alumno.correo_institucional": { "tipo": "correo", "origen": "alumnos.correo_institucional", "max_caracteres": 80, "sensible": true },
+    "alumno.correo_personal": { "tipo": "correo", "origen": "alumnos.correo_personal", "max_caracteres": 80, "sensible": true },
+    "alumno.numero_seguro_social": { "tipo": "nss_11_digitos", "origen": "alumnos.numero_seguro_social", "max_caracteres": 11, "sensible": true },
+    "alumno.carrera": { "tipo": "texto", "origen": "carreras.nombre", "max_caracteres": 80, "sensible": false },
+    "dependencia.nombre": { "tipo": "texto", "origen": "dependencias.nombre", "max_caracteres": 80, "sensible": false },
+    "dependencia.representante_legal": { "tipo": "texto", "origen": "dependencias.representante_legal", "max_caracteres": 80, "sensible": false },
+    "programa.nombre": { "tipo": "texto", "origen": "programas.nombre", "max_caracteres": 80, "sensible": false },
+    "responsable.nombre": { "tipo": "texto", "origen": "responsables_programa.nombre", "max_caracteres": 80, "sensible": false },
+    "responsable.telefono": { "tipo": "telefono_10_digitos", "origen": "responsables_programa.telefono", "max_caracteres": 10, "sensible": false },
+    "responsable.correo": { "tipo": "correo", "origen": "responsables_programa.correo", "max_caracteres": 80, "sensible": false },
+    "servicio.actividad_inclusion_igualdad": { "tipo": "booleano", "origen": "servicios_sociales.actividad_inclusion_igualdad", "sensible": false }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "servicio-social",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "docxtemplater": "^3.60.0",
+    "pg": "^8.13.1",
+    "pizzip": "^3.1.7"
+  }
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Estudiantil - TecNM Cancún</title>
+    <!-- Íconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+
+
+
+
+
+    <!-- Overlay oscuro de fondo cuando el menú está abierto -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Menú Desplegable Lateral Izquierdo -->
+    <aside class="sidebar" id="sidebar">
+
+
+
+
+
+
+
+       
+
+
+        <div class="sidebar-header">
+            <h3>Menú Principal</h3>
+            <button class="close-btn" onclick="toggleSidebar()" aria-label="Cerrar menú">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active"><a href="#"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="#"><i class="fa-solid fa-folder-open"></i> Mis documentos</a></li>
+                <li><a href="#"><i class="fa-solid fa-wand-magic-sparkles"></i> Generador con IA</a></li>
+                <li><a href="#"><i class="fa-solid fa-file-circle-check"></i> Prevalidador de documentos</a></li>
+                <li><a href="#"><i class="fa-solid fa-file-signature"></i> Formatos de servicio social</a></li>
+                <li><a href="#"><i class="fa-solid fa-book-bookmark"></i> Guías y requisitos</a></li>
+                <li class="sidebar-divider"></li>
+                <li><a href="#"><i class="fa-solid fa-circle-question"></i> Centro de ayuda</a></li>
+                <li><a href="#"><i class="fa-solid fa-envelope"></i> Contáctanos</a></li>
+            </ul>
+        </nav>
+
+
+ <!-- Pie del menú lateral con la miniatura -->
+        <div class="sidebar-footer">
+            <img src="avatar.jpeg" alt="Asistente ILAM" class="sidebar-avatar">
+            <div class="sidebar-footer-info">
+                <span class="footer-title">Asistente ILAM</span>
+                <span class="footer-subtitle">¡Hola! ¿En qué te ayudo?</span>
+            </div>
+        </div>
+
+
+
+
+
+    </aside>
+
+    <!-- Barra de navegación superior (Header) -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <!-- Botón para abrir/cerrar el menú lateral -->
+            <button class="menu-toggle-btn" onclick="toggleSidebar()" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="brand">
+                <span class="uni-name">TecNM Cancún</span>
+            </div>
+            <div class="breadcrumb">
+                <span class="path-main">Portal Estudiantil</span>
+                <span class="separator">/</span>
+                <span class="path-current">Inicio</span>
+            </div>
+        </div>
+
+        <div class="navbar-center">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Buscar trámites, materias, horarios...">
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <div class="notification-container">
+                <button class="icon-btn" aria-label="Notificaciones">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+            </div>
+
+            <div class="profile-dropdown">
+                <div class="profile-trigger">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" alt="Foto de perfil" class="profile-img">
+                    <div class="profile-info">
+                        <span class="profile-name">Ricardo Benjamin Sosa Cob</span>
+                        <span class="profile-role">Estudiante</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                </div>
+
+                <ul class="dropdown-menu">
+                    <li><a href="#"><i class="fa-regular fa-user"></i> Mi Perfil</a></li>
+                    <li><a href="#"><i class="fa-solid fa-id-card"></i> Kárdex / Calificaciones</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gear"></i> Configuración</a></li>
+                    <li class="divider"></li>
+                    <li><a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+
+
+
+
+
+
+    <!-- Contenido Principal basado en tu boceto -->
+    <main class="main-container">
+        
+        <!-- Fila Superior: Saludo y Periodo Escolar -->
+        <section class="top-content-grid">
+            <div class="welcome-card">
+                <h1>¡Hola, Ricardo!</h1>
+                <p>¿En qué te puedo ayudar?</p>
+            </div>
+            <div class="period-card">
+                <span class="period-label">Periodo</span>
+                <span class="period-value">Ago – Dic 2026</span>
+            </div>
+        </section>
+
+        <!-- Fila Central: Acceso Directo a Servicio Social y Mascota -->
+        <section class="middle-content-grid">
+            <div class="service-banner-card">
+                <div class="service-info">
+                    <h2>Empieza con tu trámite de Servicio Social</h2>
+                    <p>Gestiona y prevalida tus documentos de manera rápida y segura.</p>
+                </div>
+                <a href="#" class="btn-primary">Comenzar trámite <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="mascot-card">
+                <img src="avatar2.jpeg" alt="Mascota ILAM" class="mascot-img">
+                <span class="mascot-badge">ILAM Asistente</span>
+            </div>
+        </section>
+
+        <!-- Fila Inferior: Lista de accesos y opciones numeradas -->
+        <section class="options-section">
+            <h3>Trámites y Accesos Frecuentes</h3>
+            <div class="options-list">
+                <a href="#" class="option-item">
+                    <span class="option-number">1.</span>
+                    <div class="option-text">
+                        <strong>Mis documentos</strong>
+                        <span>¿Qué documentos necesito?</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="#" class="option-item">
+                    <span class="option-number">2.</span>
+                    <div class="option-text">
+                        <strong>Formatos de servicio social</strong>
+                        <span>¿Qué formatos debo llenar?</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="#" class="option-item">
+                    <span class="option-number">3.</span>
+                    <div class="option-text">
+                        <strong>Prevalidar documentos</strong>
+                        <span>Detecta datos incorrectos automáticamente</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+
+
+
+    <!-- Script simple para abrir y cerrar el menú -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

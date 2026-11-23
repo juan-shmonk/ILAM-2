@@ -1,0 +1,20 @@
+name: servicio-social
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: servicio
+      POSTGRES_PASSWORD: servicio_local
+      POSTGRES_DB: servicio_social
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/semillas:/semillas:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U servicio -d servicio_social"]
+      interval: 3s
+      retries: 20
+volumes:
+  pgdata:

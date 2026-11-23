@@ -1,0 +1,36 @@
+{
+  "formato": "Hoja de datos del prestador de servicio social",
+  "plantilla": "plantilla.docx",
+  "tipos_de_llenado": {
+    "automatico": "Se toma de la base sin intervención del alumno.",
+    "desplegable": "El alumno elige una opción de un catálogo de la universidad.",
+    "automatico_por_seleccion": "Se completa según la opción elegida en el desplegable indicado en depende_de.",
+    "seleccion_unica": "El alumno marca exactamente una opción."
+  },
+  "campos": [
+    { "dato": "alumno.nombre_completo", "etiqueta": "NOMBRE DEL ALUMNO(A):", "llenado": "automatico", "marca": "{{alumno.nombre_completo}}", "obligatorio": true },
+    { "dato": "alumno.numero_control", "etiqueta": "NÚMERO DE CONTROL:", "llenado": "automatico", "marca": "{{alumno.numero_control}}", "obligatorio": true },
+    { "dato": "alumno.telefono", "etiqueta": "NUMERO DE TELEFONO:", "llenado": "automatico", "marca": "{{alumno.telefono}}", "obligatorio": true },
+    { "dato": "alumno.correo_institucional", "etiqueta": "CORREO INSTITUCIONAL:", "llenado": "automatico", "marca": "{{alumno.correo_institucional}}", "obligatorio": true },
+    { "dato": "alumno.correo_personal", "etiqueta": "CORREO PERSONAL:", "llenado": "automatico", "marca": "{{alumno.correo_personal}}", "obligatorio": true },
+    { "dato": "alumno.numero_seguro_social", "etiqueta": "NÚMERO DE SEGURO SOCIAL:", "llenado": "automatico", "marca": "{{alumno.numero_seguro_social}}", "obligatorio": true },
+    { "dato": "alumno.carrera", "etiqueta": "CARRERA:", "llenado": "automatico", "marca": "{{alumno.carrera}}", "obligatorio": true },
+    { "dato": "dependencia.nombre", "etiqueta": "NOMBRE DE LA DEPENDENCIA:", "llenado": "desplegable", "marca": "{{dependencia.nombre}}", "obligatorio": true },
+    { "dato": "dependencia.representante_legal", "etiqueta": "NOMBRE DEL REPRESENTANTE LEGAL DE LA DEPENDENCIA:", "llenado": "automatico_por_seleccion", "depende_de": "dependencia.nombre", "marca": "{{dependencia.representante_legal}}", "obligatorio": true },
+    { "dato": "programa.nombre", "etiqueta": "NOMBRE DEL PROGRAMA:", "llenado": "desplegable", "depende_de": "dependencia.nombre", "marca": "{{programa.nombre}}", "obligatorio": true },
+    { "dato": "responsable.nombre", "etiqueta": "NOMBRE DEL RESPONSABLE DEL PROGRAMA:", "llenado": "automatico_por_seleccion", "depende_de": "programa.nombre", "marca": "{{responsable.nombre}}", "obligatorio": true },
+    { "dato": "responsable.telefono", "etiqueta": "NUMERO DE TELEFONO DEL RESPONSABLE DEL PROGRAMA:", "llenado": "automatico_por_seleccion", "depende_de": "programa.nombre", "marca": "{{responsable.telefono}}", "obligatorio": true },
+    { "dato": "responsable.correo", "etiqueta": "CORREO DEL RESPONSABLE DEL PROGRAMA:", "llenado": "automatico_por_seleccion", "depende_de": "programa.nombre", "marca": "{{responsable.correo}}", "obligatorio": true },
+    {
+      "dato": "servicio.actividad_inclusion_igualdad",
+      "etiqueta": "¿DONDE HARÁS  TU SERVICIO SOCIAL FORMA PARTE DE ALGUNA ACTIVIDAD DE INCLUSIÓN O IGUALDAD?",
+      "llenado": "seleccion_unica",
+      "obligatorio": true,
+      "opciones": [
+        { "valor": true, "etiqueta": "SI", "marca": "{{servicio.inclusion_si}}" },
+        { "valor": false, "etiqueta": "NO", "marca": "{{servicio.inclusion_no}}" }
+      ],
+      "texto_marca": { "seleccionada": " X ", "no_seleccionada": "  " }
+    }
+  ]
+}
