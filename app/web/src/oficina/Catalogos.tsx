@@ -4,8 +4,61 @@ import { useAvisar } from '../aviso';
 import { Campo, Lista, Panel } from '../controles';
 import type { CampoCatalogo, DefinicionCatalogo, Fila, Inicio } from '../tipos';
 
+// Icono y descripción de cada tarjeta; un catálogo nuevo usa los de respaldo.
+const PRESENTACION: Record<string, { icono: string; texto: string }> = {
+  carreras: { icono: 'fa-graduation-cap', texto: 'Carreras y créditos que piden para iniciar el servicio.' },
+  periodos: { icono: 'fa-calendar-days', texto: 'Periodos en los que los alumnos pueden hacer su servicio.' },
+  dependencias: { icono: 'fa-building', texto: 'Instituciones con su titular, puesto y ubicación.' },
+  titulares_oficina_servicio_social: { icono: 'fa-user-tie', texto: 'Persona que firma las cartas de asignación.' },
+};
+const presentacion = (tabla: string) => PRESENTACION[tabla] ?? { icono: 'fa-table-list', texto: '' };
+
+// Los catálogos se muestran como tarjetas; al abrir uno, una barra permite saltar a los demás sin volver.
 export default function Catalogos({ I, recargar }: { I: Inicio; recargar: () => Promise<void> }) {
-  return <>{Object.entries(I.definiciones ?? {}).map(([tabla, def]) => <PanelCatalogo key={tabla} tabla={tabla} def={def} I={I} recargar={recargar} />)}</>;
+  const [abierto, setAbierto] = useState<string | null>(null);
+  const definiciones = Object.entries(I.definiciones ?? {});
+  const abrir = (tabla: string | null) => { setAbierto(tabla); window.scrollTo(0, 0); };
+  const def = abierto ? I.definiciones?.[abierto] : undefined;
+
+  if (abierto && def) {
+    return (
+      <>
+        <nav className="catalogos-barra" aria-label="Catálogos">
+          <button type="button" className="chip" onClick={() => abrir(null)}><i className="fa-solid fa-grip" /> Todos</button>
+          {definiciones.map(([tabla, d]) => (
+            <button key={tabla} type="button" className={`chip ${tabla === abierto ? 'activo' : ''}`} aria-current={tabla === abierto ? 'page' : undefined}
+              onClick={() => abrir(tabla)}>
+              <i className={`fa-solid ${presentacion(tabla).icono}`} /> {d.titulo}
+            </button>
+          ))}
+        </nav>
+        <PanelCatalogo key={abierto} tabla={abierto} def={def} I={I} recargar={recargar} />
+      </>
+    );
+  }
+
+  return (
+    <section className="catalogos-tarjetas">
+      {definiciones.map(([tabla, d]) => {
+        const filas = I.catalogos[tabla] ?? [];
+        const activo = tabla === 'titulares_oficina_servicio_social' ? filas.find((f) => f.activo) : undefined;
+        const muestra = filas.slice(0, 3).map((f) => f.nombre).join(' · ');
+        return (
+          <button key={tabla} type="button" className="catalogo-tarjeta" onClick={() => abrir(tabla)}>
+            <span className="catalogo-icono"><i className={`fa-solid ${presentacion(tabla).icono}`} /></span>
+            <span className="catalogo-cuerpo">
+              <strong>{d.titulo}</strong>
+              <span className="catalogo-texto">{presentacion(tabla).texto}</span>
+              <span className="catalogo-muestra">
+                {filas.length === 0 ? 'Sin registros todavía' : activo ? `Activo: ${activo.nombre}` : `${muestra}${filas.length > 3 ? ` y ${filas.length - 3} más` : ''}`}
+              </span>
+            </span>
+            <span className="catalogo-cuenta">{filas.length}<small>registro{filas.length === 1 ? '' : 's'}</small></span>
+          </button>
+        );
+      })}
+    </section>
+  );
 }
 
 interface Props { tabla: string; def: DefinicionCatalogo; I: Inicio; recargar: () => Promise<void> }
@@ -49,7 +102,7 @@ function PanelCatalogo({ tabla, def, I, recargar }: Props) {
   };
 
   return (
-    <Panel titulo={def.titulo} icono="fa-table-list">
+    <Panel titulo={def.titulo} icono={presentacion(tabla).icono}>
       {def.nota && <p className="nota">{def.nota}</p>}
       <form ref={formRef} className="rejilla" onSubmit={guardar}>
         {editables.map((c) => {

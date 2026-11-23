@@ -34,6 +34,9 @@ export interface ResumenAlumno {
   carrera: string;
   aceptado: boolean | null;
   reenviada: boolean;
+  dependencia: string | null;
+  // Ya eligió vacante o dependencia.
+  iniciado: boolean;
 }
 
 // Un alumno rechazado que corrigió y reenvió su solicitud.

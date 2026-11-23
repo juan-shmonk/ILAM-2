@@ -31,20 +31,14 @@ export default function VistaOficina({ vista, recargas, abrirAlumno, alAbrirAlum
   useEffect(() => { recargar(); }, [recargar, recargas]);
 
   if (!I) return <p className="nota">Cargando…</p>;
-  const alumnos = I.alumnos ?? [];
-  const reenviadas = alumnos.filter((a) => a.reenviada).length;
+  // El estado de cada trámite ya se ve en el Panel y en los filtros de Estudiantes; aquí solo va el encabezado.
   return (
     <>
-      <section className={`top-content-grid ${vista === 'panel' ? 'una-columna' : ''}`}>
+      <section className="top-content-grid una-columna">
         <div className="welcome-card">
           <h1>Oficina de vinculación</h1>
-          <p>{{ panel: 'Así va el servicio social de tus alumnos.', estudiantes: 'Registra a los estudiantes y revisa sus solicitudes.', vacantes: 'Publica los lugares que ofrece cada dependencia.' }[vista] ?? 'Mantén al día los catálogos que usan los formatos.'}</p>
+          <p>{{ panel: 'Así va el servicio social de tus alumnos.', estudiantes: 'Revisa el trámite de cada estudiante o agrega uno nuevo.', vacantes: 'Publica los lugares que ofrece cada dependencia.' }[vista] ?? 'Mantén al día los catálogos que usan los formatos.'}</p>
         </div>
-        {vista !== 'panel' && <div className="period-card">
-          <span className="period-label">Solicitudes en espera</span>
-          <span className="period-value">{alumnos.filter((a) => a.aceptado === null).length} de {alumnos.length}</span>
-          {reenviadas > 0 && <span className="etiqueta reenviada separado">{reenviadas} reenviada{reenviadas > 1 ? 's' : ''}</span>}
-        </div>}
       </section>
       {vista === 'panel' ? <Indicadores recargas={recargas} irA={irA} />
         : vista === 'catalogos' ? <Catalogos I={I} recargar={recargar} />

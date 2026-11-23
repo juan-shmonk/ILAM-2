@@ -673,9 +673,11 @@ async function atender(db, req, res) {
     const formatos = Object.entries(FORMATOS).map(([clave, f]) => ({ clave, nombre: f.nombre }));
     if (!esOficina) return json(res, 200, { formatos, catalogos: await leerCatalogos(db, TABLAS_ALUMNO) });
     const alumnos = (await db.query(`SELECT a.id, a.numero_control, a.nombre_completo, c.nombre AS carrera, r.aceptado,
-        EXISTS (SELECT 1 FROM reenvios_solicitud x WHERE x.servicio_id = s.id AND x.visto_en IS NULL) AS reenviada
+        EXISTS (SELECT 1 FROM reenvios_solicitud x WHERE x.servicio_id = s.id AND x.visto_en IS NULL) AS reenviada,
+        d.nombre AS dependencia, s.dependencia_id IS NOT NULL AS iniciado
       FROM alumnos a JOIN carreras c ON c.id = a.carrera_id
       LEFT JOIN servicios_sociales s ON s.alumno_id = a.id
+      LEFT JOIN dependencias d ON d.id = s.dependencia_id
       LEFT JOIN revisiones_solicitud r ON r.servicio_id = s.id
       ORDER BY a.numero_control`)).rows;
     return json(res, 200, { alumnos, formatos, definiciones: CATALOGOS, catalogos: await leerCatalogos(db, [...Object.keys(CATALOGOS), ...FIJOS]) });
