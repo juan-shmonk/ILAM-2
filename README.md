@@ -118,4 +118,9 @@ landing-pag/    página de presentación de ILAM
 
 ## Equipo
 
-Juan Miguel León Cupul · Jorge Tobías Trujillo · Carlos Roberto Dzul Tah · Ricardo Sosa Cob
+| Integrante | Rol |
+|---|---|
+| Jorge Antonio Tobías Trujillo | Product Owner |
+| Juan Miguel León Cupul | Scrum Master y Developer |
+| Ricardo Sosa Cob | Developer |
+| Carlos Roberto Dzul Tah | Developer |
