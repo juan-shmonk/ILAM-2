@@ -7,7 +7,9 @@ ILAM ayuda a los alumnos del TecNM Campus Cancún a preparar los formatos de Ser
 
 El sistema no firma documentos, no certifica firmas ni sellos y no aprueba trámites: la decisión sigue siendo de Vinculación.
 
-Página de presentación: https://ilam.mfleon.com/
+- **Repositorio:** https://github.com/juan-shmonk/ILAM-2
+- **Versión final:** etiqueta `v1.0` (https://github.com/juan-shmonk/ILAM-2/tree/v1.0)
+- **Página de presentación:** https://ilam.mfleon.com/
 
 ## Tecnologías
 
@@ -26,6 +28,13 @@ Página de presentación: https://ilam.mfleon.com/
 - Opcional: Docker Desktop, si se quiere usar PostgreSQL en contenedor. Sin Docker, la app usa PGlite automáticamente.
 
 ## Instalación y ejecución
+
+Obtén el código:
+
+```powershell
+git clone https://github.com/juan-shmonk/ILAM-2.git
+cd ILAM-2
+```
 
 ### Opción A: un clic (Windows con Docker Desktop)
 
